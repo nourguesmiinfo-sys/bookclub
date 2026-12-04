@@ -1,0 +1,21 @@
+# Frontend dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# Backend build output
+target/
+*.class
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.log
