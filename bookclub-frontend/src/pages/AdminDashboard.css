@@ -1,0 +1,205 @@
+/* =================================
+   BOOK CLUB - ADMIN DASHBOARD
+================================= */
+
+.admin-dashboard {
+    min-height: 100vh;
+    padding: 65px 7%;
+    background: #f8f5ef;
+    color: #34251f;
+}
+
+/* Header */
+
+.admin-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 55px;
+    padding: 35px 40px;
+    background: #fffdf9;
+    border: 1px solid #eadfd5;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(65, 35, 30, 0.04);
+}
+
+.admin-dashboard-label {
+    color: #9a5260;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.admin-dashboard-header h1 {
+    margin: 15px 0 10px;
+    color: #642d3b;
+    font-family: Georgia, serif;
+    font-size: 43px;
+}
+
+.admin-dashboard-header p {
+    margin: 0;
+    color: #81736c;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.admin-dashboard-welcome-icon {
+    width: 85px;
+    height: 85px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f2e5e3;
+    color: #8e4440;
+}
+
+/* Management section */
+
+.admin-dashboard-section-heading {
+    margin-bottom: 25px;
+}
+
+.admin-dashboard-section-heading h2 {
+    margin: 0 0 8px;
+    color: #642d3b;
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.admin-dashboard-section-heading p {
+    margin: 0;
+    color: #88766d;
+    font-size: 14px;
+}
+
+/* Cards */
+
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.admin-dashboard-card {
+    min-height: 225px;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    background: #fffdf9;
+    border: 1px solid #eadfd5;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(65, 35, 30, 0.04);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.active-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(65, 35, 30, 0.09);
+}
+
+.admin-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.admin-card-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #f2e5e3;
+    color: #8e4440;
+}
+
+.admin-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.admin-status.available {
+    background: #e8eee8;
+    color: #45664c;
+}
+
+.admin-status.coming {
+    background: #f3eee5;
+    color: #927044;
+}
+
+.admin-dashboard-card h3 {
+    margin: 0 0 10px;
+    color: #642d3b;
+    font-family: Georgia, serif;
+    font-size: 20px;
+}
+
+.admin-dashboard-card p {
+    margin: 0 0 22px;
+    color: #88766d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.admin-card-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin-top: auto;
+    color: #8e4440;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: gap .2s ease;
+}
+
+.admin-card-link:hover {
+    gap: 13px;
+}
+
+.admin-card-coming {
+    margin-top: auto;
+    color: #a99b8e;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* Responsive */
+
+@media (max-width: 950px) {
+    .admin-dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-dashboard {
+        padding: 35px 5%;
+    }
+
+    .admin-dashboard-header {
+        padding: 25px;
+    }
+
+    .admin-dashboard-header h1 {
+        font-size: 32px;
+    }
+
+    .admin-dashboard-welcome-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .admin-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
