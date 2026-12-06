@@ -1,0 +1,140 @@
+
+.publish-page {
+  max-width: 1050px;
+  margin: 55px auto;
+  padding: 25px;
+  color: #292a25;
+}
+
+.publish-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.publish-heading .eyebrow {
+  justify-content: center;
+}
+
+.publish-heading h1 {
+  font: 600 45px 'Playfair Display', serif;
+  margin: 15px 0;
+  color: #44352f;
+}
+
+.publish-heading p {
+  color: #77776c;
+  font-size: 14px;
+}
+
+.publish-container {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 40px;
+  align-items: start;
+  background: #fbf9f4;
+  padding: 40px;
+  border: 1px solid #eae5da;
+  border-radius: 12px;
+}
+
+.publish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.publish-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #55574f;
+}
+
+.publish-form input,
+.publish-form textarea,
+.publish-form select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ded8cc;
+  border-radius: 5px;
+  background: #fffdf8;
+  color: #44352f;
+  font: 13px 'DM Sans', sans-serif;
+  outline-color: #a45149;
+}
+
+.publish-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.publish-form button {
+  width: 100%;
+}
+
+.publish-preview {
+  background: #f2eee5;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.publish-preview h2 {
+  font: 600 25px 'Playfair Display', serif;
+  color: #44352f;
+  margin: 5px 0 20px;
+}
+
+.publish-preview img {
+  width: 190px;
+  height: 270px;
+  object-fit: cover;
+  background: #e5d7c3;
+  box-shadow: 0 12px 25px #0002;
+  border-radius: 5px;
+}
+
+.publish-preview p {
+  color: #77776c;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.publish-message {
+  padding: 13px;
+  border-radius: 5px;
+  background: #f2eee5;
+  color: #713430;
+  font-size: 13px;
+}
+
+@media (max-width: 750px) {
+  .publish-container {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+
+  .publish-heading h1 {
+    font-size: 34px;
+  }
+}
+.preview-placeholder {
+  width: 190px;
+  height: 270px;
+  margin: auto;
+  background: #e5d7c3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #754536;
+  border-radius: 5px;
+}
+
+.publish-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,11 @@
+.author-profile-link {
+    color: #754536;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.author-profile-link:hover {
+    color: #a36b50;
+    text-decoration: underline;
+}
