@@ -30,6 +30,7 @@ public class UserController {
                 .map(user -> Map.<String, Object>of(
                         "id", user.getId(),
                         "name", user.getName(),
+                        "avatarUrl", user.getAvatarUrl() == null ? "" : user.getAvatarUrl(),
                         "email", user.getEmail(),
                         "role", user.getRole(),
                         "createdAt", user.getCreatedAt(),

@@ -12,6 +12,16 @@ import PublishBook from './pages/PublishBook';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminReports from './pages/AdminReports';
 import AdminUsers from './pages/AdminUsers';
+import Communities from './pages/Communities';
+import CommunityRoom from './pages/CommunityRoom';
+import BookClubs from './pages/BookClubs';
+import BookClubCalendar from './pages/BookClubCalendar';
+import Messages from './pages/Messages';
+import Notifications from './pages/Notifications';
+import AdminBooks from './pages/AdminBooks';
+import AdminStatistics from './pages/AdminStatistics';
+import AdminSettings from './pages/AdminSettings';
+import AdminManagement from './pages/AdminManagement';
 
 export default function App() {
   return (
@@ -50,24 +60,38 @@ export default function App() {
         element={<MainLayout><PublishBook /></MainLayout>}
       />
 
+      <Route path="/admin/reports" element={<MainLayout><AdminReports /></MainLayout>} />
+      <Route path="/admin/users" element={<MainLayout><AdminUsers /></MainLayout>} />
+      <Route path="/admin/books" element={<MainLayout><AdminBooks /></MainLayout>} />
+      <Route path="/admin/statistics" element={<MainLayout><AdminStatistics /></MainLayout>} />
+      <Route path="/admin/settings" element={<MainLayout><AdminSettings /></MainLayout>} />
+      <Route path="/admin/management" element={<MainLayout><AdminManagement /></MainLayout>} />
+      <Route path="/admin" element={<MainLayout><AdminDashboard /></MainLayout>} />
+
       <Route
-        path="/admin/reports"
-        element={<MainLayout><AdminReports /></MainLayout>}
+        path="/communities"
+        element={<MainLayout><Communities /></MainLayout>}
       />
 
       <Route
-        path="/admin/users"
-        element={<MainLayout><AdminUsers /></MainLayout>}
+        path="/communities/:id"
+        element={<MainLayout><CommunityRoom /></MainLayout>}
       />
-
       <Route
-    path="/admin"
-    element={
-        <MainLayout>
-            <AdminDashboard />
-        </MainLayout>
-    }
-/>
+        path="/book-clubs"
+        element={<MainLayout><BookClubs /></MainLayout>}
+        />
+        <Route
+          path="/book-clubs/:id/calendar"
+          element={<MainLayout><BookClubCalendar /></MainLayout>}
+        />
+
+        <Route path="/messages" element={<MainLayout><Messages /></MainLayout>} />
+        <Route
+          path="/notifications"
+          element={<MainLayout><Notifications /></MainLayout>}
+        />
+      
     </Routes>
   );
 }

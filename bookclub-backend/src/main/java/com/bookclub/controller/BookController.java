@@ -3,11 +3,11 @@ package com.bookclub.controller;
 
 import com.bookclub.entity.*;
 import com.bookclub.repository.*;
-import com.bookclub.entity.UserRole;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.*;
-import com.bookclub.repository.AuthorRepository;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.security.Principal;
 import java.util.*;
 
 @RestController
@@ -17,6 +17,7 @@ public class BookController {
  private final BookRepository books;
  private final FavoriteRepository favorites;
  private final ReviewRepository reviews;
+ private final ReadingProgressRepository readingProgress;
  private final UserRepository users;
  private final AuthorRepository authors;
 
@@ -24,12 +25,14 @@ public class BookController {
          BookRepository b,
          FavoriteRepository f,
          ReviewRepository r,
+         ReadingProgressRepository rp,
          UserRepository u,
          AuthorRepository a
  ) {
   books = b;
   favorites = f;
   reviews = r;
+  readingProgress = rp;
   users = u;
   authors = a;
  }
@@ -37,7 +40,6 @@ public class BookController {
  // Get all books or search books
  @GetMapping("/books")
  public List<BookView> all(@RequestParam(required = false) String search) {
-
   List<Book> result;
 
   if (search == null || search.isBlank()) {
@@ -54,7 +56,6 @@ public class BookController {
  // Get one book
  @GetMapping("/books/{id}")
  public ResponseEntity<BookView> one(@PathVariable Long id) {
-
   return books.findById(id)
           .map(book -> ResponseEntity.ok(toBookView(book)))
           .orElse(ResponseEntity.notFound().build());
@@ -62,7 +63,6 @@ public class BookController {
 
  // Convert Book entity into a frontend-friendly response
  private BookView toBookView(Book book) {
-
   Author author = book.getAuthor();
 
   return new BookView(
@@ -96,14 +96,13 @@ public class BookController {
          Long authorId
  ) {}
 
+ // Publish book
  @PostMapping("/books")
  public ResponseEntity<?> publishBook(
          @RequestBody PublishBookRequest request,
-         java.security.Principal principal
+         Principal principal
  ) {
-
-  AppUser user = users.findByEmail(principal.getName())
-          .orElseThrow();
+  AppUser user = users.findByEmail(principal.getName()).orElseThrow();
 
   if (user.getRole() != UserRole.AUTHOR) {
    return ResponseEntity.status(HttpStatus.FORBIDDEN)
@@ -135,10 +134,94 @@ public class BookController {
           .body(toBookView(saved));
  }
 
+ // Edit own published book
+ @PutMapping("/books/{id}")
+ @Transactional
+ public ResponseEntity<?> updateBook(
+         @PathVariable Long id,
+         @RequestBody PublishBookRequest request,
+         Principal principal
+ ) {
+  AppUser user = users.findByEmail(principal.getName()).orElseThrow();
+
+  if (user.getRole() != UserRole.AUTHOR &&
+          user.getRole() != UserRole.ADMIN) {
+   return ResponseEntity.status(HttpStatus.FORBIDDEN)
+           .body(Map.of("message", "You are not allowed to edit books."));
+  }
+
+  Book book = books.findById(id).orElse(null);
+
+  if (book == null) {
+   return ResponseEntity.notFound().build();
+  }
+
+  if (user.getRole() != UserRole.ADMIN &&
+          (book.getAuthor() == null ||
+                  !book.getAuthor().getName().equalsIgnoreCase(user.getName()))) {
+   return ResponseEntity.status(HttpStatus.FORBIDDEN)
+           .body(Map.of("message", "You can only edit your own books."));
+  }
+
+  if (request.title() == null || request.title().isBlank()) {
+   return ResponseEntity.badRequest()
+           .body(Map.of("message", "Book title is required."));
+  }
+
+  book.setTitle(request.title().trim());
+  book.setDescription(request.description());
+  book.setGenre(request.genre());
+  book.setCoverUrl(request.coverUrl());
+  book.setReadingTime(request.readingTime());
+
+  Book updated = books.save(book);
+
+  return ResponseEntity.ok(toBookView(updated));
+ }
+
+ // Delete own published book
+ @DeleteMapping("/books/{id}")
+ @Transactional
+ public ResponseEntity<?> deleteBook(
+         @PathVariable Long id,
+         Principal principal
+ ) {
+  AppUser user = users.findByEmail(principal.getName()).orElseThrow();
+
+  if (user.getRole() != UserRole.AUTHOR &&
+          user.getRole() != UserRole.ADMIN) {
+   return ResponseEntity.status(HttpStatus.FORBIDDEN)
+           .body(Map.of("message", "You are not allowed to delete books."));
+  }
+
+  Book book = books.findById(id).orElse(null);
+
+  if (book == null) {
+   return ResponseEntity.notFound().build();
+  }
+
+  if (user.getRole() != UserRole.ADMIN &&
+          (book.getAuthor() == null ||
+                  !book.getAuthor().getName().equalsIgnoreCase(user.getName()))) {
+   return ResponseEntity.status(HttpStatus.FORBIDDEN)
+           .body(Map.of("message", "You can only delete your own books."));
+  }
+
+  // Remove related records first
+  favorites.deleteByBookId(id);
+  reviews.deleteByBookId(id);
+  readingProgress.deleteByBookId(id);
+
+  books.delete(book);
+
+  return ResponseEntity.ok(
+          Map.of("message", "Book deleted successfully.")
+  );
+ }
+
  // Get favorites
  @GetMapping("/favorites")
- public List<BookView> myFavorites(java.security.Principal p) {
-
+ public List<BookView> myFavorites(Principal p) {
   AppUser u = users.findByEmail(p.getName()).orElseThrow();
 
   return favorites.findByUserId(u.getId())
@@ -152,9 +235,8 @@ public class BookController {
  @PostMapping("/favorites/{bookId}")
  public ResponseEntity<?> addFavorite(
          @PathVariable Long bookId,
-         java.security.Principal p
+         Principal p
  ) {
-
   AppUser u = users.findByEmail(p.getName()).orElseThrow();
   Book b = books.findById(bookId).orElseThrow();
 
@@ -171,9 +253,8 @@ public class BookController {
  @DeleteMapping("/favorites/{bookId}")
  public ResponseEntity<?> removeFavorite(
          @PathVariable Long bookId,
-         java.security.Principal p
+         Principal p
  ) {
-
   AppUser u = users.findByEmail(p.getName()).orElseThrow();
 
   favorites.deleteByUserIdAndBookId(u.getId(), bookId);
@@ -184,7 +265,6 @@ public class BookController {
  // Get reviews
  @GetMapping("/books/{bookId}/reviews")
  public List<ReviewView> bookReviews(@PathVariable Long bookId) {
-
   return reviews.findByBookIdOrderByCreatedAtDesc(bookId)
           .stream()
           .map(x -> new ReviewView(
@@ -212,9 +292,8 @@ public class BookController {
  public ResponseEntity<?> addReview(
          @PathVariable Long bookId,
          @RequestBody ReviewRequest r,
-         java.security.Principal p
+         Principal p
  ) {
-
   if (r.rating() < 1 || r.rating() > 5) {
    return ResponseEntity.badRequest()
            .body(Map.of("message", "Rating must be between 1 and 5."));

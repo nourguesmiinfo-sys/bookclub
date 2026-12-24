@@ -14,4 +14,7 @@ public interface FavoriteRepository extends JpaRepository<Favorite, Long> {
 
     @Transactional
     void deleteByUserIdAndBookId(Long userId, Long bookId);
+
+    @Transactional
+    void deleteByBookId(Long bookId);
 }

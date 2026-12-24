@@ -68,4 +68,25 @@ public class Book {
  public String getReadingTime() {
   return readingTime;
  }
+ public void setTitle(String title) {
+  this.title = title;
+ }
+
+ public void setDescription(String description) {
+  this.description = description;
+ }
+
+ public void setGenre(String genre) {
+  this.genre = genre;
+ }
+
+ public void setCoverUrl(String coverUrl) {
+  this.coverUrl = coverUrl;
+ }
+
+ public void setReadingTime(String readingTime) {
+  this.readingTime = readingTime;
+ }
+
+
 }

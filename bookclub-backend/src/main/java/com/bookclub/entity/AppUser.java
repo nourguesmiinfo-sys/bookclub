@@ -1,3 +1,4 @@
+
 package com.bookclub.entity;
 
 import jakarta.persistence.*;
@@ -24,7 +25,10 @@ public class AppUser {
  @Column(nullable = false)
  private UserRole role = UserRole.READER;
 
+ private String avatarUrl;
+
  private LocalDateTime createdAt = LocalDateTime.now();
+
  @Column(nullable = false)
  private boolean blocked = false;
 
@@ -51,9 +55,14 @@ public class AppUser {
   return role;
  }
 
+ public String getAvatarUrl() {
+  return avatarUrl;
+ }
+
  public LocalDateTime getCreatedAt() {
   return createdAt;
  }
+
  public boolean isBlocked() {
   return blocked;
  }
@@ -77,6 +86,11 @@ public class AppUser {
  public void setRole(UserRole v) {
   role = v;
  }
+
+ public void setAvatarUrl(String avatarUrl) {
+  this.avatarUrl = avatarUrl;
+ }
+
  public void setBlocked(boolean blocked) {
   this.blocked = blocked;
  }

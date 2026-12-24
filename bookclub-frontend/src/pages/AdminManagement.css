@@ -1,0 +1,121 @@
+
+.admin-management {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: #263238;
+}
+
+.management-header {
+    margin-bottom: 30px;
+}
+
+.management-header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.management-header p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.management-stats {
+    margin-bottom: 25px;
+}
+
+.management-stat-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 22px;
+    max-width: 250px;
+}
+
+.management-stat-card h3 {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.management-stat-card strong {
+    font-size: 30px;
+    color: #263238;
+}
+
+.management-table-container {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 25px;
+    overflow-x: auto;
+}
+
+.management-table-container h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.management-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.management-table th,
+.management-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.management-table th {
+    color: #718096;
+    font-weight: 600;
+    background: #f9fafb;
+}
+
+.revoke-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.revoke-btn:hover {
+    background: #fecaca;
+}
+
+.management-success,
+.management-error {
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.management-success {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.management-error {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+.promote-btn {
+    background: #dcfce7;
+    color: #15803d;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.promote-btn:hover {
+    background: #bbf7d0;
+}
