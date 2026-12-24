@@ -36,29 +36,33 @@ function AdminDashboard() {
             status: 'Available'
         },
         {
-            title: 'Book Management',
-            description: 'Manage published books and platform content.',
-            icon: BookOpen,
-            status: 'Coming later'
-        },
+    title: 'Book Management',
+    description: 'Manage published books and platform content.',
+    icon: BookOpen,
+    link: '/admin/books',
+    status: 'Available'
+},
         {
-            title: 'Statistics',
-            description: 'Explore platform activity and community insights.',
-            icon: BarChart3,
-            status: 'Coming later'
-        },
+    title: 'Statistics',
+    description: 'Explore platform activity and community insights.',
+    icon: BarChart3,
+    link: '/admin/statistics',
+    status: 'Available'
+},
+       {
+    title: 'Platform Settings',
+    description: 'Manage platform information and registration settings',
+    icon: Settings,
+    link: '/admin/settings',
+    status: 'Active'
+},
         {
-            title: 'Platform Settings',
-            description: 'Configure the Book Club platform.',
-            icon: Settings,
-            status: 'Coming later'
-        },
-        {
-            title: 'Administration',
-            description: 'Manage administrative access and permissions.',
-            icon: ShieldCheck,
-            status: 'Coming later'
-        }
+    title: 'Administration',
+    description: 'Manage administrative access and permissions',
+    icon: ShieldCheck,
+    link: '/admin/management',
+    status: 'Active'
+}
     ];
 
     return (

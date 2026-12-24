@@ -1,8 +1,28 @@
-import React, { useState } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  Heart, LogOut, Menu, X, ArrowRight,
-  User, LayoutDashboard, ChevronDown
+  Link,
+  NavLink,
+  useNavigate,
+  useLocation
+} from 'react-router-dom';
+
+import {
+  Heart,
+  LogOut,
+  Menu,
+  X,
+  ArrowRight,
+  User,
+  ChevronDown,
+  Bell,
+  Users,
+  BookOpen,
+  MessageCircle,
+  BookMarked,
+  Settings,
+  LayoutDashboard,
+  Info
 } from 'lucide-react';
 
 import Brand from './Brand';
@@ -12,12 +32,19 @@ export default function Navbar() {
   const [mobile, setMobile] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
 
+  const profileRef = useRef(null);
+
   const { user, logout, setModal } = useAuth();
   const nav = useNavigate();
   const location = useLocation();
 
-  function goToSection(sectionId) {
+  function closeMenus() {
     setMobile(false);
+    setProfileOpen(false);
+  }
+
+  function goToSection(sectionId) {
+    closeMenus();
 
     if (location.pathname === '/') {
       document.getElementById(sectionId)?.scrollIntoView({
@@ -29,37 +56,84 @@ export default function Navbar() {
   }
 
   function handleLogout() {
-    setProfileOpen(false);
-    setMobile(false);
+    closeMenus();
     logout();
+    nav('/');
   }
+
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target)
+      ) {
+        setProfileOpen(false);
+      }
+    }
+
+    function handleEscape(event) {
+      if (event.key === 'Escape') {
+        closeMenus();
+      }
+    }
+
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
+
+  const navClass = ({ isActive }) =>
+    isActive ? 'nav-item active' : 'nav-item';
 
   return (
     <header className="topbar">
       <Brand iconSize={22} />
 
       <nav className={mobile ? 'nav open' : 'nav'}>
-        <Link to="/" onClick={() => setMobile(false)}>
+        <NavLink to="/" end className={navClass} onClick={closeMenus}>
           Home
-        </Link>
+        </NavLink>
 
-        <button className="nav-link" onClick={() => goToSection('discover')}>
+        <button
+          className={`nav-item nav-link ${
+            location.pathname === '/' && location.hash === '#discover'
+              ? 'active'
+              : ''
+          }`}
+          onClick={() => goToSection('discover')}
+        >
           Discover
         </button>
 
-        <Link to="/community" onClick={() => setMobile(false)}>
-          Community
-        </Link>
+        <NavLink
+          to="/communities"
+          className={navClass}
+          onClick={closeMenus}
+        >
+          Communities
+        </NavLink>
 
-        {user?.role === 'AUTHOR' && (
-          <Link to="/publish" onClick={() => setMobile(false)}>
-            Publish a Book
-          </Link>
+        <NavLink
+          to="/book-clubs"
+          className={navClass}
+          onClick={closeMenus}
+        >
+          Book Clubs
+        </NavLink>
+
+        {user && (
+          <NavLink
+            to="/messages"
+            className={navClass}
+            onClick={closeMenus}
+          >
+            Messages
+          </NavLink>
         )}
-
-        <button className="nav-link" onClick={() => goToSection('about')}>
-          Our story
-        </button>
       </nav>
 
       <div className="header-actions">
@@ -68,49 +142,137 @@ export default function Navbar() {
             <button
               className="icon-btn"
               title="My favorites"
-              onClick={() => nav('/favorites')}
+              aria-label="My favorites"
+              onClick={() => {
+                closeMenus();
+                nav('/favorites');
+              }}
             >
               <Heart size={19} />
             </button>
 
-            <div className="profile-menu">
+            <button
+              className="icon-btn"
+              title="Notifications"
+              aria-label="Notifications"
+              onClick={() => {
+                closeMenus();
+                nav('/notifications');
+              }}
+            >
+              <Bell size={19} />
+            </button>
+
+            <div className="profile-menu" ref={profileRef}>
               <button
                 className="profile-trigger"
+                aria-expanded={profileOpen}
+                aria-haspopup="true"
                 onClick={() => setProfileOpen(!profileOpen)}
               >
                 <span className="profile-avatar">
-                  <User size={18} />
+                  {user.avatarUrl ? (
+                    <img
+                      src={user.avatarUrl}
+                      alt={`${user.name}'s avatar`}
+                    />
+                  ) : (
+                    <User size={18} />
+                  )}
                 </span>
 
                 <span className="welcome">
-                  {user.name.split(' ')[0]}
+                  {user.name?.split(' ')[0] || 'Account'}
                 </span>
 
-                <ChevronDown size={15} />
+                <ChevronDown
+                  size={15}
+                  className={profileOpen ? 'chevron-rotated' : ''}
+                />
               </button>
 
               {profileOpen && (
                 <div className="profile-dropdown">
                   <div className="profile-info">
-                    <strong>{user.name}</strong>
-                    <span>{user.email}</span>
+                    <div className="dropdown-user">
+                      <span className="dropdown-avatar">
+                        {user.avatarUrl ? (
+                          <img src={user.avatarUrl} alt="" />
+                        ) : (
+                          <User size={21} />
+                        )}
+                      </span>
+
+                      <div>
+                        <strong>{user.name}</strong>
+                        <span>{user.email}</span>
+                      </div>
+                    </div>
+
                     <small>{user.role}</small>
                   </div>
 
                   {user.role === 'ADMIN' && (
-                    <Link
-                      to="/admin"
-                      onClick={() => setProfileOpen(false)}
-                    >
-                      <LayoutDashboard size={17} />
-                      Admin Dashboard
-                    </Link>
+                    <div className="dropdown-section">
+                      <span className="dropdown-heading">ADMINISTRATION</span>
+                      <Link to="/admin" onClick={closeMenus}>
+                        <LayoutDashboard size={16} />
+                        Admin Dashboard
+                      </Link>
+                    </div>
                   )}
 
-                  <button onClick={handleLogout}>
-                    <LogOut size={17} />
-                    Sign out
-                  </button>
+                  <div className="dropdown-section">
+                    <span className="dropdown-heading">YOUR ACCOUNT</span>
+
+                    <Link to="/favorites" onClick={closeMenus}>
+                      <Heart size={16} />
+                      My Favorites
+                    </Link>
+                  </div>
+
+                  <div className="dropdown-section">
+                    <span className="dropdown-heading">YOUR ACTIVITIES</span>
+
+                    <Link to="/book-clubs" onClick={closeMenus}>
+                      <BookOpen size={16} />
+                      My Book Clubs
+                    </Link>
+
+                    <Link to="/communities" onClick={closeMenus}>
+                      <Users size={16} />
+                      My Communities
+                    </Link>
+
+                    <Link to="/community" onClick={closeMenus}>
+                      <MessageCircle size={16} />
+                      Discussions
+                    </Link>
+
+                    {user.role === 'AUTHOR' && (
+                      <Link to="/publish" onClick={closeMenus}>
+                        <BookMarked size={16} />
+                        Publish a Book
+                      </Link>
+                    )}
+                  </div>
+
+                  <div className="dropdown-section">
+                    <span className="dropdown-heading">OTHER</span>
+
+                    <button onClick={() => goToSection('about')}>
+                      <Info size={16} />
+                      Our Story
+                    </button>
+
+                    <button
+                      className="logout-link"
+                      onClick={handleLogout}
+                    >
+                      <LogOut size={16} />
+                      Log Out
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -135,6 +297,8 @@ export default function Navbar() {
 
         <button
           className="menu-btn"
+          aria-label={mobile ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={mobile}
           onClick={() => setMobile(!mobile)}
         >
           {mobile ? <X /> : <Menu />}

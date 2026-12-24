@@ -1,9 +1,11 @@
+
 package com.bookclub.controller;
 
 import com.bookclub.entity.AppUser;
 import com.bookclub.entity.UserRole;
 import com.bookclub.repository.UserRepository;
 import com.bookclub.security.JwtService;
+import com.bookclub.service.PlatformSettingsService;
 
 import jakarta.validation.constraints.*;
 
@@ -20,18 +22,26 @@ public class AuthController {
  private final UserRepository users;
  private final PasswordEncoder encoder;
  private final JwtService jwt;
+ private final PlatformSettingsService settingsService;
 
- public AuthController(UserRepository u, PasswordEncoder e, JwtService j) {
+ public AuthController(
+         UserRepository u,
+         PasswordEncoder e,
+         JwtService j,
+         PlatformSettingsService settingsService) {
+
   users = u;
   encoder = e;
   jwt = j;
+  this.settingsService = settingsService;
  }
 
  public record RegisterRequest(
          @NotBlank String name,
          @Email @NotBlank String email,
          @Size(min = 8) String password,
-         UserRole role
+         UserRole role,
+         String avatarUrl
  ) {}
 
  public record LoginRequest(
@@ -44,15 +54,26 @@ public class AuthController {
          Long id,
          String name,
          String email,
-         UserRole role
+         UserRole role,
+         String avatarUrl
  ) {}
 
  @PostMapping("/register")
  public ResponseEntity<?> register(@RequestBody RegisterRequest r) {
+  if (!settingsService.getSettings().isAllowRegistrations()) {
+   return ResponseEntity.status(HttpStatus.FORBIDDEN)
+           .body(Map.of("message",
+                   "New registrations are currently disabled."));
+  }
 
   if (users.findByEmail(r.email().toLowerCase().trim()).isPresent()) {
    return ResponseEntity.badRequest()
            .body(Map.of("message", "This email is already registered."));
+  }
+
+  if (r.role() == UserRole.ADMIN) {
+   return ResponseEntity.status(HttpStatus.FORBIDDEN)
+           .body(Map.of("message", "You cannot register as an administrator."));
   }
 
   AppUser u = new AppUser();
@@ -60,13 +81,8 @@ public class AuthController {
   u.setName(r.name().trim());
   u.setEmail(r.email().toLowerCase().trim());
   u.setPassword(encoder.encode(r.password()));
-
-  if (r.role() == UserRole.ADMIN) {
-   return ResponseEntity.status(HttpStatus.FORBIDDEN)
-           .body(Map.of("message", "You cannot register as an administrator."));
-  }
-
   u.setRole(r.role() != null ? r.role() : UserRole.READER);
+  u.setAvatarUrl(r.avatarUrl());
 
   users.save(u);
 
@@ -103,7 +119,8 @@ public class AuthController {
           u.getId(),
           u.getName(),
           u.getEmail(),
-          u.getRole()
+          u.getRole(),
+          u.getAvatarUrl()
   );
  }
 }
