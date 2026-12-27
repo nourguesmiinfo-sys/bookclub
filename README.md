@@ -99,6 +99,38 @@ The application follows a client-server architecture. The web and mobile applica
                         pgAdmin
 ```
 
+
+## 🌐 Live Deployment
+
+BOOK CLUB is deployed online using the following services:
+
+| Component | Hosting Platform | Description |
+|---|---|---|
+| Web Frontend | Vercel | React + Vite application |
+| Backend | Render | Spring Boot REST API |
+| Database | Render PostgreSQL | Production database shared by the web and mobile clients |
+
+### Access the Live Application
+
+- **Web Application:** https://bookclub-sigma-beige.vercel.app
+- **Backend API:** https://bookclub-glhs.onrender.com
+
+### First-Time Access
+
+The production database is separate from the local development database. Therefore, local development accounts are not automatically available online.
+
+New users should register through the live website before logging in.
+
+### Deployment Notes
+
+- The frontend communicates with the backend through the production API URL.
+- The backend connects to the production PostgreSQL database.
+- Both web and mobile applications use the same backend API.
+- Production credentials and environment variables are configured on the hosting platforms and must never be committed to GitHub.
+- Render free services may take some time to respond after periods of inactivity.
+- The free PostgreSQL database is temporary and should be backed up before its expiration date.
+
+
 ### Project Structure
 
 ```text
