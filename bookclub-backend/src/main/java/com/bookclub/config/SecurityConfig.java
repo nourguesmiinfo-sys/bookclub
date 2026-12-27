@@ -10,8 +10,11 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.*;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
 @Configuration
 public class SecurityConfig {
+@Value("${app.frontend.url:http://localhost:5173}")
+private String frontendUrl;
  @Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder();}
  @Bean SecurityFilterChain filterChain(HttpSecurity http,JwtFilter jwt)throws Exception{
   http.csrf(c->c.disable()).cors(c->c.configurationSource(corsConfigurationSource()))
@@ -51,10 +54,11 @@ public class SecurityConfig {
  CorsConfigurationSource corsConfigurationSource() {
   CorsConfiguration c = new CorsConfiguration();
 
-  c.setAllowedOriginPatterns(List.of(
-          "http://localhost:*",
-          "http://127.0.0.1:*"
-  ));
+  c.setAllowedOrigins(List.of(
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        frontendUrl
+));
 
   c.setAllowedMethods(List.of(
           "GET", "POST", "PUT", "DELETE", "OPTIONS"

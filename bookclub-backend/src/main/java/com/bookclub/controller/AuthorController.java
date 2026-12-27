@@ -20,7 +20,7 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/authors")
-@CrossOrigin(origins = "http://localhost:5173")
+
 public class AuthorController {
 
     private final AuthorRepository authorRepository;
